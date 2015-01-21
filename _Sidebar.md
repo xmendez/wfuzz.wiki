@@ -1,3 +1,3 @@
 **Installation**
-* Dependencies
+* [[Dependencies]]
 * [[PyCurlSSLBug]]
