@@ -3,4 +3,4 @@
 * [[PyCurlSSLBug]]
 
 **Basic usage**
-* [[Brute force resources]]
+* [[Brute force predictable web resources]]
