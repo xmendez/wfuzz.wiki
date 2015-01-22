@@ -1,10 +1,6 @@
-### Intro
-
 Wfuzz can be used to look for hidden content, such as files and directories, within a web server, allowing to find another attack vectors. It is worth noting that, the success of this task depends highly on the dictionaries used.
 
 However, due to the limited number of platforms, default installations, known resources such as logfiles, administrative directories, a considerable number of resources are located in predictable locations. Therefore, brute forcing these contents becomes a more feasible task.
-
-### Dictionaries
 
 Wfuzz contains some dictionaries, other larger and up to date open source word lists are:
 
@@ -43,8 +39,6 @@ Requests/sec.: 183.3450
 On the previous command, the -w switch is used to specify the payload, in this case a simple file with words (a dictionary), and the URL contains the word FUZZ at the end of the path fragment, therefore we are looking for unknown web server directories.
 
 Payloads are normally specified with the -z parameter but the -w switch, is a handy alias for -z file,wordlist/general/common.txt.
-
-### Filtering results
 
 The last command generates thousands of lines and can easily drown out legitimate valid results, therefore we need to filter the relevant information. When looking for valid resources a common pattern is to filter by the response status code, which is a 3-digit integer result code of the attempt to understand and satisfy the HTTP request.
 
