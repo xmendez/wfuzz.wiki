@@ -37,5 +37,7 @@ Filtered Requests: 0
 Requests/sec.: 183.3450
 ```
 
- 
+On the previous command, the -w switch is used to specify the payload, in this case a simple file with words (a dictionary), and the URL contains the word FUZZ at the end of the path fragment, therefore we are looking for new web server directories.
+
+Payloads are normally specified with the -z parameter but the -w switch, is a convinient alias for -z file,wordlist/general/common.txt.
 
