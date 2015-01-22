@@ -1,6 +1,6 @@
 ### Intro
 
-Filtering wfuzz results is essential:
+Filtering results in Wfuzz is a key aspect:
 
 * Big dictionaries could generate a great amount of output and can easily drown out legitimate valid results. 
 * Triaging HTTP responses is key to perform some attacks, for example, in order to check for the presence of a SQL injection vulnerability we need to distinguish a legitimate response from the one that generates an error or different data.
@@ -29,7 +29,6 @@ Below is shown an example:
 
 ```
 $ python wfuzz.py -w wordlist/general/common.txt --hc 404 http://datalayer.io/FUZZ  
-WARNING: gnome-keyring:: couldn't connect to: /run/user/javi/keyring-xlclRU/pkcs11: No such file or directory
 ********************************************************
 * Wfuzz 2.2 - The Web Bruteforcer                      *
 ********************************************************
@@ -55,7 +54,6 @@ Looking carefully at the latter results, is easy to ascertain that all the "not 
 
 ```
 $ python wfuzz.py -w wordlist/general/common.txt --hc 404 --hh 8972  http://datalayer.io/FUZZ  
-WARNING: gnome-keyring:: couldn't connect to: /run/user/javi/keyring-xlclRU/pkcs11: No such file or directory
 ********************************************************
 * Wfuzz 2.2 - The Web Bruteforcer                      *
 ********************************************************
@@ -101,7 +99,7 @@ The command line parameters "--ss" and "--hs" allow to filter the responses usin
 $ wfuzz.py -H "User-Agent: () { :;}; echo; echo vulnerable" --ss vulnerable -w cgis.txt http://localhost:8000/FUZZ     
 ```
 
-Valid python regex should be used within these switches or an error will be prompted:
+A valid python regex should be used within these switches or an error will be prompted:
 
 ```
 $ python wfuzz.py -w wordlist/general/common.txt --hs "error)"  http://datalayer.io/FUZZ  
@@ -111,4 +109,22 @@ Fatal exception: Invalid regex expression: unbalanced parenthesis
 
 ### Using the baseline
 
-blabla
+Filters can be build against an HTTP response reference, called the "baseline". For example, the previous command for filtering "not found" resources using the --hh switch could have be done by using the following command:
+
+```
+$ python wfuzz.py -w wordlist/general/common.txt --hh BBB  http://datalayer.io/FUZZ{notthere}
+...
+00000:  C=200    279 L       635 W         8972 Ch        "notthere"
+00001:  C=200    301 L       776 W         9042 Ch        "about"
+00004:  C=200    456 L      1295 W        15119 Ch        "service"
+...
+```
+
+Here the {} marks the value of the FUZZ word for this first HTTP request, and then the response can be used specifying "BBB" as a filter value. 
+
+It is also a good practice to filter using the baseline instead of only by the 404 status code, as interesting information can be missed. For example, a website formed by several web servers may return different HTTP 404 responses for each of the different web servers and the baseline may help to  not miss this. For example:
+
+
+
+
+
