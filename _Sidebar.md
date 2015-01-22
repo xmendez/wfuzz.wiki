@@ -6,3 +6,4 @@
 * [[Getting started]]
 * [[Brute force predictable web resources]]
 * [[Filtering results]]
+* [[Multiple payloads]]
