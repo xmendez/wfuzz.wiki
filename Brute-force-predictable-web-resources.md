@@ -6,6 +6,7 @@ However, due to the limited number of platforms, default installations, known re
 Wfuzz contains some dictionaries, other larger and up to date open source word lists are:
 
 * https://code.google.com/p/fuzzdb/
+* https://github.com/danielmiessler/SecLists
 
 Below is shown an example of wfuzz looking for common files:
 
