@@ -1,6 +1,6 @@
 ### Intro
 
-Filtering results in Wfuzz is a key aspect:
+Filtering results in Wfuzz is paramount:
 
 * Big dictionaries could generate a great amount of output and can easily drown out legitimate valid results. 
 * Triaging HTTP responses is key to perform some attacks, for example, in order to check for the presence of a SQL injection vulnerability we need to distinguish a legitimate response from the one that generates an error or different data.
@@ -109,7 +109,7 @@ Fatal exception: Invalid regex expression: unbalanced parenthesis
 
 ### Using the baseline
 
-Filters can be build against an HTTP response reference, called the "baseline". For example, the previous command for filtering "not found" resources using the --hh switch could have be done by using the following command:
+Filters can be build against a reference HTTP response, called the "baseline". For example, the previous command for filtering "not found" resources using the --hh switch could have be done by using the following command:
 
 ```
 $ python wfuzz.py -w wordlist/general/common.txt --hh BBB  http://datalayer.io/FUZZ{notthere}
