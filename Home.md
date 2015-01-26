@@ -1,5 +1,3 @@
-Welcome to the wfuzz wiki!
-
 # Wfuzz - The Web Bruteforcer
 
 ## What is this?
