@@ -1,5 +1,3 @@
-# Wfuzz - The Web Bruteforcer
-
 Wfuzz is a tool designed to brutefore web applications, it's very flexible, it supports:
 	
 - Recursion (when doing directory discovery)
