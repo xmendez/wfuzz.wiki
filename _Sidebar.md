@@ -7,3 +7,4 @@
 * [[Brute force predictable web resources]]
 * [[Filtering results]]
 * [[Multiple payloads]]
+* [[Using encoders]]
