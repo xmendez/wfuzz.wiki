@@ -35,6 +35,100 @@ Available encoders:
   db            | oracle_char       | Converts ALL characters to Oracle's chr(xx)      
 ````
 
+## Combining encoders
+
+Encoders are specified in the payload, just after the parameters, for example:
+
+````
+wfuzz.py -z file,dic.txt,md5 http://vulnweb.com/FUZZ
+````
+
+Several encoders can be specified at once, using "-" as a separator:
+
+````
+$ python wfuzz.py -z list,1-2-3,md5-sha1-none http://webscantest.com/FUZZ
+********************************************************
+* Wfuzz 2.2 - The Web Bruteforcer                      *
+********************************************************
+
+Target: http://webscantest.com/FUZZ
+Total requests: 9
+
+==================================================================
+ID      Response   Lines      Word         Chars          Request    
+==================================================================
+
+00000:  C=200     38 L       121 W         1486 Ch        "da4b9237bacccdf19c0760cab7aec4a8359010b0"
+00001:  C=200     38 L       121 W         1486 Ch        "c4ca4238a0b923820dcc509a6f75849b"
+00002:  C=200     38 L       121 W         1486 Ch        "3"
+00003:  C=200     38 L       121 W         1486 Ch        "77de68daecd823babbb58edb1c8e14d7106e83bb"
+00004:  C=200     38 L       121 W         1486 Ch        "1"
+00005:  C=200     38 L       121 W         1486 Ch        "356a192b7913b04c54574d18c28d46e6395428ab"
+00006:  C=200     38 L       121 W         1486 Ch        "eccbc87e4b5ce2fe28308fd9f2a7baf3"
+00007:  C=200     38 L       121 W         1486 Ch        "2"
+00008:  C=200     38 L       121 W         1486 Ch        "c81e728d9d4c2f636f067f89cc14862c"
+
+Total time: 0.428943
+Processed Requests: 9
+Filtered Requests: 0
+Requests/sec.: 20.98180
+````
+
+Encoders can also be chained using the "@" char:
+
+````
+$ python wfuzz.py -z list,1-2-3,sha1-sha1@none http://webscantest.com/FUZZ
+********************************************************
+* Wfuzz 2.2 - The Web Bruteforcer                      *
+********************************************************
+
+Target: http://webscantest.com/FUZZ
+Total requests: 6
+
+==================================================================
+ID      Response   Lines      Word         Chars          Request    
+==================================================================
+
+00000:  C=200     38 L       121 W         1486 Ch        "356a192b7913b04c54574d18c28d46e6395428ab"
+00001:  C=200     38 L       121 W         1486 Ch        "356a192b7913b04c54574d18c28d46e6395428ab"
+00002:  C=200     38 L       121 W         1486 Ch        "77de68daecd823babbb58edb1c8e14d7106e83bb"
+00003:  C=200     38 L       121 W         1486 Ch        "da4b9237bacccdf19c0760cab7aec4a8359010b0"
+00004:  C=200     38 L       121 W         1486 Ch        "da4b9237bacccdf19c0760cab7aec4a8359010b0"
+00005:  C=200     38 L       121 W         1486 Ch        "77de68daecd823babbb58edb1c8e14d7106e83bb"
+````
+
+They can also be selected by category, for example:
+
+````
+$ python wfuzz.py -z list,1-2-3,hashes http://webscantest.com/FUZZ
+********************************************************
+* Wfuzz 2.1 - The Web Bruteforcer                      *
+********************************************************
+
+Target: http://webscantest.com/FUZZ
+Total requests: 9
+
+==================================================================
+ID      Response   Lines      Word         Chars          Request    
+==================================================================
+
+00000:  C=200     38 L       121 W         1486 Ch        "Mw=="
+00001:  C=200     38 L       121 W         1486 Ch        "c81e728d9d4c2f636f067f89cc14862c"
+00002:  C=200     38 L       121 W         1486 Ch        "77de68daecd823babbb58edb1c8e14d7106e83bb"
+00003:  C=200     38 L       121 W         1486 Ch        "da4b9237bacccdf19c0760cab7aec4a8359010b0"
+00004:  C=200     38 L       121 W         1486 Ch        "c4ca4238a0b923820dcc509a6f75849b"
+00005:  C=200     38 L       121 W         1486 Ch        "356a192b7913b04c54574d18c28d46e6395428ab"
+00006:  C=200     38 L       121 W         1486 Ch        "MQ=="
+00007:  C=200     38 L       121 W         1486 Ch        "Mg=="
+00008:  C=200     38 L       121 W         1486 Ch        "eccbc87e4b5ce2fe28308fd9f2a7baf3"
+
+Total time: 0.400960
+Processed Requests: 9
+Filtered Requests: 0
+Requests/sec.: 22.44607
+````
+
+
 ## Testing for Insecure Direct Object References
 
 A typical example where you could use encoders, is when looking for insecure direct object references, where the identifier is a numeric hash. Quoting the Owasp guide [1] "Insecure Direct Object References occur when an application provides direct access to objects based on user-supplied input. As a result of this vulnerability attackers can bypass authorization and access resources in the system directly, for example database records or files."
@@ -85,7 +179,7 @@ From the Apache documentation [4] "A Tomcat worker is a Tomcat instance that is 
 
 This scenario, when using a vulnerable version of mod_jk, is prone to double encoding issues. From the CVE-2007-1860 [5]: "mod_jk in Apache Tomcat JK Web Server Connector 1.2.x before 1.2.23 decodes request URLs within the Apache HTTP Server before passing the URL to Tomcat, which allows remote attackers to access protected pages via a crafted prefix JkMount, possibly involving double-encoded .. (dot dot) sequences and directory traversal, a related issue to CVE-2007-0450."
 
-A good explanation of the vulnerability, in Spanish, from my old colleague Abel can be found at [3].
+A good explanation of the vulnerability, in Spanish, from my former colleague Abel can be found at [3].
 
 While looking for an example of this scenario on the Internet, I stumbled upon this pentesterlab.com's exercise with a detailed walk through on how to exploit this issue [2]. They are kindly supplying a vulnerable virtual machine for the exercise, which is the one used for the example below.
 
