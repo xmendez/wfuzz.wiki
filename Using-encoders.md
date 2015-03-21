@@ -79,7 +79,7 @@ Using the previous information, you can use Wfuzz to find valid pages:
 
 ## Exploiting double encoding issues
 
-A more interesting example exploiting encoding issues in web servers.
+A more interesting example exploiting encoding issues in web servers is described below.
 
 From the Apache documentation [4] "A Tomcat worker is a Tomcat instance that is waiting to execute servlets on behalf of some web server. For example, we can have a web server such as Apache forwarding servlet requests to a Tomcat process (the worker) running behind it."
 
