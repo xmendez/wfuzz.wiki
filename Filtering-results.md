@@ -120,11 +120,83 @@ $ python wfuzz.py -w wordlist/general/common.txt --hh BBB  http://datalayer.io/F
 ...
 ```
 
-Here the {} marks the value of the FUZZ word for this first HTTP request, and then the response can be used specifying "BBB" as a filter value. 
+Here the {} defines the value of the FUZZ word for this first HTTP request, and then the response can be used specifying "BBB" as a filter value. 
 
-It is also a good practice to filter using the baseline instead of only by the 404 status code, as interesting information can be missed. For example, a website formed by several web servers may return different HTTP 404 responses for each of the different web servers and the baseline may help to  not miss this. For example:
+It is also a good practice to filter using the baseline instead of only by the 404 status code, as interesting information can be missed. For example, a website formed by several web servers, for example a front-end and an application server, may return different HTTP 404 responses for each of the different server components and the baseline may help not to miss this. For example:
 
+````
+$ wfuzz.py -z list,examples -R1 --hc 404  http://192.168.0.15/FUZZ/
+********************************************************
+* Wfuzz 2.2 - The Web Bruteforcer                      *
+********************************************************
 
+Target: http://192.168.0.15/FUZZ/
+Total requests: 1
 
+==================================================================
+ID      Response   Lines      Word         Chars          Request    
+==================================================================
 
+00000:  C=200     29 L       143 W         1127 Ch        "examples"
+  |_ Enqueued response for recursion (level=1)
 
+Total time: 0.264230
+Processed Requests: 2
+Filtered Requests: 1
+Requests/sec.: 7.569135
+````
+
+Using the baseline instead:
+
+````
+$ wfuzz.py -z list,examples -R1 --hw BBB http://192.168.0.15/FUZZ{notthere}/
+********************************************************
+* Wfuzz 2.2 - The Web Bruteforcer                      *
+********************************************************
+
+Target: http://192.168.0.15/FUZZ/
+Total requests: 2
+
+==================================================================
+ID      Response   Lines      Word         Chars          Request    
+==================================================================
+
+00000:  C=404      9 L        32 W          285 Ch        "notthere"
+00001:  C=200     29 L       143 W         1127 Ch        "examples"
+  |_ Enqueued response for recursion (level=1)
+00002:  C=404      0 L        45 W         1006 Ch        "examples - examples"
+
+Total time: 0.161739
+Processed Requests: 3
+Filtered Requests: 0
+Requests/sec.: 18.54838
+
+````
+
+The path "examples/examples" raises a completely different 404 HTTP response. This is because the directory path "example" is server by an Apache Tomcat whereas the front-end is an Apache web server. This is even easier to spot by using the plugins headers and errors:
+
+````
+$  wfuzz.py -z list,examples -R1 --hw BBB --script headers,errors http://192.168.0.15/FUZZ{notthere}/
+********************************************************
+* Wfuzz 2.2 - The Web Bruteforcer                      *
+********************************************************
+
+Target: http://192.168.0.15/FUZZ/
+Total requests: 2
+
+==================================================================
+ID      Response   Lines      Word         Chars          Request    
+==================================================================
+
+00000:  C=404      9 L        32 W          285 Ch        "notthere"
+  |_ Server header first set - Apache/2.2.16 (Debian)
+00001:  C=200     29 L       143 W         1127 Ch        "examples"
+  |_ Enqueued response for recursion (level=1)
+00002:  C=404      0 L        45 W         1006 Ch        "examples - examples"
+  |_ Server error identified, version: Apache Tomcat 6.0.35
+
+Total time: 0.525988
+Processed Requests: 3
+Filtered Requests: 0
+Requests/sec.: 5.703551
+````
