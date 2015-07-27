@@ -6,27 +6,30 @@ http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=515200
 
 Briefly, pycurl is built against libcurl3-gnutls, which does not work with a number of web sites. Pycurl fails with the following error message:
 
-`
-`   pycurl.error: (35, 'gnutls_handshake() failed: A TLS packet with unexpected
-`   length was received.')
-`
+```
+   pycurl.error: (35, 'gnutls_handshake() failed: A TLS packet with unexpected
+   length was received.')
+```
 
 # Verifying the problem
 
 * Pycurl linked against gnutls:
 
-`
-`$ python
-`>>> import pycurl
-`>>> pycurl.version
-`libcurl/7.21.3 GnuTLS/2.8.6 zlib/1.2.3.4 libidn/1.18'
+```
+$ python
+>>> import pycurl
+>>> pycurl.version
+libcurl/7.21.3 GnuTLS/2.8.6 zlib/1.2.3.4 libidn/1.18'
+```
 
 * Pycurl linked against openssl:
 
-` $ python
-` >>> import pycurl
-` >>> pycurl.version
-` 'libcurl/7.21.3 OpenSSL/0.9.8o zlib/1.2.3.4 libidn/1.18'
+```
+$ python
+>>> import pycurl
+>>> pycurl.version
+'libcurl/7.21.3 OpenSSL/0.9.8o zlib/1.2.3.4 libidn/1.18'
+```
 
 # Workaround
 
@@ -55,9 +58,10 @@ Their are still some errors: ImportError?: No module named bottle
 
 But the library is working now with openssl:
 
-`
-`>>> import pycurl >>> pycurl.version 'PycURL/7.19.3 libcurl/7.35.0 OpenSSL/1.0.1f zlib/1.2.8 libidn/1.28 `librtmp/2.3'
-`
+```
+>>> import pycurl
+>>> pycurl.version 'PycURL/7.19.3 libcurl/7.35.0 OpenSSL/1.0.1f zlib/1.2.8 libidn/1.28 librtmp/2.3'
+```
 
 Comment by DoommedRaven, Sep 14, 2014
 for your import error check this http://stackoverflow.com/questions/9122200/importerror-no-module-named-bottle
