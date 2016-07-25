@@ -37,11 +37,12 @@ $ python
 
 In newer Ubuntu versions, you can install libcurl in openssl or gnutls flavour:
 
+```
 # apt-cache search libcurl
 libcurl4-gnutls-dev - development files and documentation for libcurl (GnuTLS flavour)
 libcurl4-nss-dev - development files and documentation for libcurl (NSS flavour)
 libcurl4-openssl-dev - development files and documentation for libcurl (OpenSSL flavour)
-
+```
 
 * Alternatively, it can be done manually:
 
